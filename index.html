@@ -112,10 +112,14 @@
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
+        <div class="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 text-xs font-semibold" aria-label="Langue">
+          <span class="px-2 py-1 rounded-md equilib-accent-bg">FR</span>
+          <a href="en.html" class="px-2 py-1 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">EN</a>
+        </div>
         <button id="theme-toggle" onclick="toggleTheme()" class="px-2.5 py-2 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:border-[#C59B48] transition-colors" title="Changer de thème">
           Mode sombre
         </button>
-        <a href="#budget" class="px-3.5 py-2 rounded-lg text-xs font-semibold equilib-accent-bg hover:opacity-90 transition-opacity">
+        <a href="#budget" class="hidden sm:inline-block px-3.5 py-2 rounded-lg text-xs font-semibold equilib-accent-bg hover:opacity-90 transition-opacity">
           Simuler le budget
         </a>
       </div>
