@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equi'lib Paris — Étude de faisabilité &amp; Pitch officiel de mobilité équestre partagée</title>
+  <meta name="description" content="Étude approfondie, schémas d'architecture, solutions déchets &amp; bien-être animal, impact emploi, budget interactif et pilote 12 mois pour Equi'lib à Paris." />
+  <link rel="icon" type="image/jpeg" href="assets/equilib_logo_1796114895332.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #FAF7F0;
+      --card: #FFFFFF;
+      --foreground: #14221B;
+      --muted-foreground: #4E5D55;
+      --border: rgba(20, 69, 52, 0.14);
+    }
+    html.dark {
+      --background: #0E1713;
+      --card: #15221C;
+      --foreground: #F4EFE6;
+      --muted-foreground: #A6B8AE;
+      --border: rgba(197, 155, 72, 0.22);
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    .font-editorial {
+      font-family: 'Playfair Display', 'Georgia', 'Palatino Linotype', serif;
+    }
+    .equilib-accent-bg {
+      background-color: #144534;
+      color: #FAF7F0;
+    }
+    .equilib-gold-text {
+      color: #B88B3A;
+    }
+    html.dark .equilib-gold-text {
+      color: #D9B464;
+    }
+    .equilib-emerald-text {
+      color: #1D6E50;
+    }
+    html.dark .equilib-emerald-text {
+      color: #52B788;
+    }
+    .equilib-badge {
+      background-color: rgba(20, 69, 52, 0.1);
+      border: 1px solid rgba(45, 134, 100, 0.35);
+      color: #1D6E50;
+    }
+    html.dark .equilib-badge {
+      background-color: rgba(82, 183, 136, 0.14);
+      color: #6EE7B7;
+    }
+    .equilib-gold-badge {
+      background-color: rgba(197, 155, 72, 0.14);
+      border: 1px solid rgba(197, 155, 72, 0.42);
+      color: #9A7024;
+    }
+    html.dark .equilib-gold-badge {
+      color: #E5C277;
+    }
+    .img-zoom {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .img-card:hover .img-zoom {
+      transform: scale(1.03);
+    }
+    .tab-active {
+      background-color: #144534 !important;
+      color: #FAF7F0 !important;
+      border-color: #144534 !important;
+    }
+    input[type="range"].equilib-range {
+      accent-color: #2D8664;
+    }
+    .modal-backdrop {
+      background: rgba(10, 18, 15, 0.86);
+      backdrop-filter: blur(6px);
+    }
+    @media print {
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased selection:bg-[#144534] selection:text-[#FAF7F0] transition-colors duration-200">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-md no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 shrink-0 group">
+        <img src="assets/equilib_logo_1796114895332.jpg" alt="Logo Equi'lib Paris" class="w-10 h-10 rounded-full object-cover border border-[#C59B48]/50 shadow-sm" />
+        <div class="leading-tight">
+          <span class="font-editorial text-lg font-bold tracking-wide block">EQUI'LIB</span>
+          <span class="text-xs text-[var(--muted-foreground)] block">Mobilité Équestre Parisienne</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-5 text-xs font-medium text-[var(--muted-foreground)]">
+        <a href="#faisabilite" class="hover:text-[var(--foreground)] transition-colors">Faisabilité</a>
+        <a href="#bienfaits" class="hover:text-[var(--foreground)] transition-colors">Bienfaits</a>
+        <a href="#solutions" class="hover:text-[var(--foreground)] transition-colors">Solutions</a>
+        <a href="#schemas" class="hover:text-[var(--foreground)] transition-colors">Schémas</a>
+        <a href="#emploi" class="hover:text-[var(--foreground)] transition-colors">Emploi</a>
+        <a href="#budget" class="hover:text-[var(--foreground)] transition-colors">Budget</a>
+        <a href="#pilote" class="hover:text-[var(--foreground)] transition-colors">Pilote 12 mois</a>
+        <a href="#galerie" class="hover:text-[var(--foreground)] transition-colors">Galerie</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle" onclick="toggleTheme()" class="px-2.5 py-2 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:border-[#C59B48] transition-colors" title="Changer de thème">
+          Mode sombre
+        </button>
+        <a href="#budget" class="px-3.5 py-2 rounded-lg text-xs font-semibold equilib-accent-bg hover:opacity-90 transition-opacity">
+          Simuler le budget
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="top" class="relative border-b border-[var(--border)] overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Left Pitch Column -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold equilib-badge">
+              Dossier de Faisabilité &amp; Pitch Exécutif
+            </span>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold equilib-gold-badge">
+              Paris &amp; Métropole du Grand Paris
+            </span>
+          </div>
+
+          <h1 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.12] tracking-tight">
+            Equi'lib : et si Paris réapprenait à respirer au rythme du pas ?
+          </h1>
+
+          <p class="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed">
+            Un réseau public-privé de <strong class="text-[var(--foreground)]">chevaux en libre-service encadré</strong> reliant les poumons verts de la capitale (Bois de Boulogne, Rives de Seine, Coulée Verte, Bois de Vincennes). Conçu sur le modèle maillé de Vélib', mais repensé de fond en comble autour d'une règle absolue : <strong class="text-[var(--foreground)]">le cheval n'est pas un vélo, c'est un partenaire vivant</strong>.
+          </p>
+
+          <!-- Key Executive Figures -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-sm">
+              <div class="font-editorial text-2xl font-bold equilib-emerald-text">50+ km</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Pistes cavalières déjà existantes</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-sm">
+              <div class="font-editorial text-2xl font-bold equilib-gold-text">2h30 max</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Monte / jour / cheval (quota bio)</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-sm">
+              <div class="font-editorial text-2xl font-bold equilib-emerald-text">99 %</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Crottin capté &amp; méthanisé</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-sm">
+              <div class="font-editorial text-2xl font-bold equilib-gold-text">148+</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Emplois directs (réseau complet)</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#pilote" class="px-5 py-3 rounded-xl text-sm font-semibold equilib-accent-bg hover:opacity-95 transition-opacity shadow-sm">
+              Découvrir le Pilote 12 mois
+            </a>
+            <a href="#faisabilite" class="px-5 py-3 rounded-xl text-sm font-semibold bg-[var(--card)] border border-[var(--border)] hover:border-[#2D8664] transition-colors">
+              Lire l'étude complète
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Showcase -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="relative rounded-2xl overflow-hidden border border-[var(--border)] shadow-lg img-card cursor-pointer" onclick="openModal('assets/hero_paris_horse_1796114897368.jpg', 'Vision Equi\'lib Paris : un cheval Cob Normand au pas apaisé sur une contre-allée sablée face au Champ-de-Mars.')">
+            <img src="assets/hero_paris_horse_1796114897368.jpg" alt="Cavalier Equi'lib à Paris près du Champ-de-Mars" class="w-full h-72 sm:h-96 object-cover img-zoom" />
+            <div class="p-4 bg-[var(--card)] border-t border-[var(--border)] flex items-center justify-between gap-4">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider equilib-gold-text">Concept Visuel — Paris 7e</p>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Allée cavalière sablée, équipement connecté émeraude &amp; rythme apaisé (6–10 km/h).</p>
+              </div>
+              <span class="text-xs px-2.5 py-1 rounded-md border border-[var(--border)] shrink-0">Agrandir</span>
+            </div>
+          </div>
+
+          <!-- Brand Identity Strip -->
+          <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex items-center gap-4 shadow-sm">
+            <img src="assets/equilib_logo_1796114895332.jpg" alt="Identité visuelle Equi'lib" class="w-20 h-20 rounded-xl object-cover border border-[#C59B48]/40 shrink-0 cursor-pointer" onclick="openModal('assets/equilib_logo_1796114895332.jpg', 'Logo officiel Equi\'lib : tête de cheval fusionnée avec une feuille botanique et une arche parisienne (Vert Fontainebleau #144534 & Or Champagne #C59B48).')" />
+            <div class="min-w-0">
+              <div class="text-xs font-semibold uppercase tracking-wider equilib-emerald-text">Identité &amp; Positionnement</div>
+              <h2 class="font-editorial text-base font-bold mt-0.5">Le patrimoine équestre de Paris, réinventé en mobilité durable</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">
+                Jusqu'en 1900, Paris comptait plus de 80 000 chevaux actifs. Aujourd'hui, Equi'lib propose une réintroduction ultra-encadrée, écologique et hautement qualitative.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: ETUDE DE FAISABILITE -->
+  <section id="faisabilite" class="py-14 lg:py-20 border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-3xl space-y-3">
+        <span class="text-xs font-semibold uppercase tracking-widest equilib-emerald-text">01 — Étude de Faisabilité Approfondie</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold">Un « Vélib' du cheval » à Paris est-il réaliste ?</h2>
+        <p class="text-base text-[var(--muted-foreground)] leading-relaxed">
+          <strong class="text-[var(--foreground)]">Verdict d'expert :</strong> Un libre-service <em>brut</em> (cheval laissé attaché n'importe où, utilisable 24h/24 par n'importe quel néophyte sans contrôle) est <strong class="text-[var(--foreground)]">impossible et illégal</strong> (article 515-14 du Code civil reconnaissant les animaux comme des êtres vivants doués de sensibilité). En revanche, un modèle de <strong class="text-[var(--foreground)]">« Stations-Relais connectées + Hubs-Écuries périphériques »</strong> sur des corridors dédiés est <strong class="text-[var(--foreground)]">techniquement, juridiquement et économiquement faisable</strong>.
+        </p>
+      </div>
+
+      <!-- Comparison Table Vélib vs Equi'lib -->
+      <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden shadow-sm">
+        <div class="p-5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-editorial text-xl font-bold">Comparatif structurel : Vélib' Métropole vs Equi'lib Paris</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Pourquoi l'architecture doit s'adapter au vivant tout en gardant la fluidité d'un service partagé.</p>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full equilib-badge font-medium">Architecture Hybride Vivante</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-3.5 px-5 font-semibold">Critère</th>
+                <th class="py-3.5 px-5 font-semibold">Vélib' Métropole (Référence)</th>
+                <th class="py-3.5 px-5 font-semibold equilib-emerald-text">Equi'lib Paris (Modèle Adapté)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr>
+                <td class="py-3.5 px-5 font-semibold">Maillage &amp; Stations</td>
+                <td class="py-3.5 px-5 text-[var(--muted-foreground)]">1 507 stations sur trottoirs/chaussées, 24h/24</td>
+                <td class="py-3.5 px-5"><strong>24 Stations-Relais</strong> (portes des bois, berges, grands axes verts) + <strong>6 Hubs-Écuries</strong> nocturnes</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-semibold">Disponibilité &amp; Repos</td>
+                <td class="py-3.5 px-5 text-[var(--muted-foreground)]">Illimitée (hors panne ou batterie vide)</td>
+                <td class="py-3.5 px-5"><strong>2h30 à 3h00 de monte max/jour</strong>, 5j/7. Pause abreuvement/foin obligatoire entre chaque trajet</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-semibold">Accès utilisateur</td>
+                <td class="py-3.5 px-5 text-[var(--muted-foreground)]">Carte bancaire ou Pass Navigo sans prérequis</td>
+                <td class="py-3.5 px-5"><strong>Passeport Cavalier Equi'lib</strong> (Galop 2+ validé ou stage urbain de 2h certifié) + empreinte caution</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-semibold">Voies de circulation</td>
+                <td class="py-3.5 px-5 text-[var(--muted-foreground)]">Toute voirie urbaine et pistes cyclables</td>
+                <td class="py-3.5 px-5"><strong>Corridors Équestres dédiés</strong> (50 km existants à Boulogne/Vincennes + liaisons sablées/résine) + géofencing GPS</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-semibold">Régulation / Nuit</td>
+                <td class="py-3.5 px-5 text-[var(--muted-foreground)]">Camionnettes de rééquilibrage la nuit</td>
+                <td class="py-3.5 px-5"><strong>Rapatriement 100 % chaque soir</strong> en van Bio-GNV vers les Hubs-Écuries (aucun cheval ne dort sur le bitume)</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-semibold">Coût public comparé</td>
+                <td class="py-3.5 px-5 text-[var(--muted-foreground)]">~7 M€/an de soutien Métropole (pour 1 507 stations)</td>
+                <td class="py-3.5 px-5"><strong>~0,9 à 1,8 M€/an</strong> de DSP nette (compensée par billetterie touristique, mécénat et compost)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4 Feasibility Pillars + Breeds Photo -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider equilib-gold-text">1. Cadre Juridique</div>
+            <h4 class="font-editorial text-lg font-bold">Parfaitement licite en France</h4>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Le Code de la route (Art. R412-44 à R434-4) reconnaît le cavalier comme <strong>conducteur à part entière</strong>. La circulation de cavaliers isolés à Paris est déjà légale (hors boulevards interdits et périphérique), comme le démontrent chaque jour les 460 chevaux de la Garde Républicaine au Quartier des Célestins (4e arr.). Il suffit d'un arrêté municipal créant les « Corridors Equi'lib ».
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider equilib-emerald-text">2. Infrastructure Existant déjà</div>
+            <h4 class="font-editorial text-lg font-bold">50+ km de pistes sous-exploitées</h4>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Le <strong>Bois de Boulogne</strong> (846 ha) dispose déjà de <strong>28 km de pistes cavalières</strong> ; le <strong>Bois de Vincennes</strong> (995 ha) d'environ <strong>22 km</strong>. Paris héberge des centres équestres historiques (SEP, Touring Club, Bayard UCPA, Cartoucherie) et trois hippodromes (Longchamp, Auteuil, Vincennes) prêts à devenir des Hubs partenaires.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider equilib-emerald-text">3. Éthologie &amp; Sélection</div>
+            <h4 class="font-editorial text-lg font-bold">Des races rustiques et froides</h4>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Exclusion stricte des pur-sang nerveux. Equi'lib sélectionne des chevaux adultes (7 à 16 ans), calmes, habitués au bruit urbain via un protocole de <strong>6 mois de désensibilisation</strong> inspiré de la Garde Républicaine (bus, sirènes, vélos, parapluies).
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider equilib-gold-text">4. Modèle Opérationnel</div>
+            <h4 class="font-editorial text-lg font-bold">Relais de 3 chevaux pour 1 créneau</h4>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Pour assurer 8 heures d'ouverture quotidienne (9h–17h en hiver, 8h–20h en été) sans jamais surmener un cheval, chaque « place active » en station s'appuie sur un roulement de <strong>3 chevaux en écurie</strong> : matinée, après-midi, et jour de repos au pré.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden img-card cursor-pointer shadow-sm" onclick="openModal('assets/french_breeds_trio_1796114945764.jpg', 'Les trois races patrimoniales françaises sélectionnées pour Equi\'lib : Cob Normand (à gauche), Henson (au centre) et Mérens (à droite).')">
+          <img src="assets/french_breeds_trio_1796114945764.jpg" alt="Races françaises Cob Normand, Henson et Mérens" class="w-full h-64 object-cover img-zoom" />
+          <div class="p-5 space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wider equilib-emerald-text">Cavalerie Patrimoniale Française</div>
+            <h4 class="font-editorial text-lg font-bold">Sauvegarder nos races territoriales</h4>
+            <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5">
+              <li>• <strong class="text-[var(--foreground)]">Cob Normand :</strong> porteur, tempérament en or, idéal gabarits adultes jusqu'à 95 kg.</li>
+              <li>• <strong class="text-[var(--foreground)]">Henson (Baie de Somme) :</strong> endurant, très sociable, habitué aux groupes.</li>
+              <li>• <strong class="text-[var(--foreground)]">Mérens (Ariège) :</strong> pied ultra-sûr, robuste, résistant aux variations thermiques.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: LES BIENFAITS -->
+  <section id="bienfaits" class="py-14 lg:py-20 border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="max-w-2xl space-y-3">
+          <span class="text-xs font-semibold uppercase tracking-widest equilib-emerald-text">02 — Bénéfices Urbains, Humains &amp; Écologiques</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold">Pourquoi Paris a besoin du cheval en 2027</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="benefit-tabs">
+          <button onclick="switchBenefitTab('ecologie')" data-tab="ecologie" class="benefit-tab tab-active px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] transition-colors">Écologie &amp; Climat</button>
+          <button onclick="switchBenefitTab('sante')" data-tab="sante" class="benefit-tab px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)] transition-colors">Santé &amp; Slow City</button>
+          <button onclick="switchBenefitTab('social')" data-tab="social" class="benefit-tab px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)] transition-colors">Inclusion &amp; Rayonnement</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Tab Content + Dual Rich Photography -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-col justify-between space-y-6 shadow-sm">
+          <div id="benefit-content" class="space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold equilib-badge">Impact Environnemental</span>
+            <h3 class="font-editorial text-2xl font-bold">Zéro batterie lithium, zéro pneu, 100 % circulaire</h3>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Là où la micromobilité électrique (trottinettes, vélos à assistance) consomme des terres rares, génère des déchets de batteries et s'use en 18 à 36 mois, un cheval Equi'lib a une carrière active apaisée de <strong>10 à 12 ans</strong>, suivie d'une retraite financée en prairie normande.
+            </p>
+            <ul class="space-y-2.5 text-sm">
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full equilib-accent-bg flex items-center justify-center text-xs shrink-0 mt-0.5">✓</span>
+                <span><strong>Bilan carbone négatif à l'échelle du sol :</strong> le fumier composté régénère l'humus des parcs parisiens et stocke du carbone dans les sols urbains.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full equilib-accent-bg flex items-center justify-center text-xs shrink-0 mt-0.5">✓</span>
+                <span><strong>Entretien doux des sous-bois :</strong> le passage régulé au pas entretient naturellement les pistes forestières sans engins thermiques.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full equilib-accent-bg flex items-center justify-center text-xs shrink-0 mt-0.5">✓</span>
+                <span><strong>Silence acoustique :</strong> ~52 dB au pas avec hipposandales polyuréthane, contre 75–82 dB pour un axe routier parisien.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-[var(--border)] grid grid-cols-3 gap-3 text-center">
+            <div>
+              <div class="font-editorial text-lg font-bold equilib-emerald-text">0 g</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Émission échappement</div>
+            </div>
+            <div>
+              <div class="font-editorial text-lg font-bold equilib-gold-text">-30 %</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Cortisol après 45 min</div>
+            </div>
+            <div>
+              <div class="font-editorial text-lg font-bold equilib-emerald-text">12 €</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Tarif solidaire 30 min</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden img-card cursor-pointer flex flex-col shadow-sm" onclick="openModal('assets/bois_boulogne_ride_1796114917613.jpg', 'Balade apaisée le matin sur les 28 km de pistes cavalières du Bois de Boulogne — une respiration verte au cœur de l\'Ouest parisien.')">
+            <img src="assets/bois_boulogne_ride_1796114917613.jpg" alt="Cavaliers au Bois de Boulogne" class="w-full h-56 sm:h-64 object-cover img-zoom" />
+            <div class="p-4 flex-1">
+              <div class="text-xs font-semibold equilib-emerald-text">Poumon Vert Ouest</div>
+              <h4 class="font-editorial text-base font-bold mt-1">28 km de pistes au Bois de Boulogne</h4>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">Déconnexion immédiate avant ou après le travail, sans quitter Paris intramuros.</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden img-card cursor-pointer flex flex-col shadow-sm" onclick="openModal('assets/seine_berges_ride_1796114897229.jpg', 'Cohabitation fluide sur les Berges de Seine : voie sablée-résine dédiée aux équidés entre piétons et cyclistes.')">
+            <img src="assets/seine_berges_ride_1796114897229.jpg" alt="Equi'lib sur les Berges de Seine" class="w-full h-56 sm:h-64 object-cover img-zoom" />
+            <div class="p-4 flex-1">
+              <div class="text-xs font-semibold equilib-gold-text">Corridor Patrimonial</div>
+              <h4 class="font-editorial text-base font-bold mt-1">Cohabitation sur les Rives de Seine</h4>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">Voie dédiée en sable stabilisé : vitesse apaisée, sécurité visuelle et charme parisien.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: SOLUTIONS AUX PROBLEMES COURANTS -->
+  <section id="solutions" class="py-14 lg:py-20 border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="max-w-3xl space-y-3">
+        <span class="text-xs font-semibold uppercase tracking-widest equilib-emerald-text">03 — Ingénierie &amp; Résolution des Obstacles</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold">Chaque objection a sa solution technique et opérationnelle</h2>
+        <p class="text-base text-[var(--muted-foreground)]">
+          Crottin sur la chaussée, usure des sabots sur le bitume, fatigue animale, risques routiers ou coût du foncier parisien : voici les 5 verrous critiques levés par notre ingénierie.
+        </p>
+      </div>
+
+      <!-- Grid of 4 Visual Deep-Dive Solution Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Solution 1: Waste / Circular -->
+        <article class="rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden flex flex-col shadow-sm">
+          <div class="relative overflow-hidden img-card cursor-pointer" onclick="openModal('assets/circular_compost_biogas_1796114919463.jpg', 'Boucle circulaire Or Noir Equi\'lib : collecte par vélo-cargo électrique, méthanisation pour alimenter les vans Bio-GNV et compostage pour les jardins parisiens.')">
+            <img src="assets/circular_compost_biogas_1796114919463.jpg" alt="Valorisation compost Or Noir et vélo cargo Equi'lib" class="w-full h-60 object-cover img-zoom" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#144534] text-[#FAF7F0]">Problème #1 : Déjections &amp; Propreté</span>
+          </div>
+          <div class="p-6 space-y-3 flex-1">
+            <h3 class="font-editorial text-xl font-bold">Boucle « Zéro Crottin » &amp; Engrais « Or Noir »</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Un cheval produit ~15 à 20 kg de crottin/jour (dont seulement ~3 kg pendant ses 2h30 de sortie). Equi'lib résout l'enjeu à 3 niveaux :
+            </p>
+            <ul class="text-xs sm:text-sm space-y-1.5">
+              <li><strong>1. Collecteur embarqué respirant :</strong> poche ergonomique en lin technique lavable fixée sous la queue, captant ~92 % des émissions en marche.</li>
+              <li><strong>2. Brigade « Equi-Clean » à vélo-cargo :</strong> intervention en moins de 12 min sur les 8 % résiduels via signalement géolocalisé dans l'app.</li>
+              <li><strong>3. Valorisation 100 % utile :</strong> méthanisation produisant du <strong>Bio-GNV</strong> pour les vans de la flotte + compost horticole vendu aux jardiniers parisiens et parcs municipaux.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Solution 2: Biometric & Hooves -->
+        <article class="rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden flex flex-col shadow-sm">
+          <div class="relative overflow-hidden img-card cursor-pointer" onclick="openModal('assets/biometric_saddle_tech_1796114898310.jpg', 'Équipement connecté Equi\'lib : capteur biométrique sur tapis de selle, fers amortisseurs en polyuréthane haute adhérence et poche collectrice ergonomique.')">
+            <img src="assets/biometric_saddle_tech_1796114898310.jpg" alt="Selle biométrique, fers polyuréthane et collecteur Equi'lib" class="w-full h-60 object-cover img-zoom" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#144534] text-[#FAF7F0]">Problème #2 : Fatigue, Bitume &amp; Bien-être</span>
+          </div>
+          <div class="p-6 space-y-3 flex-1">
+            <h3 class="font-editorial text-xl font-bold">Télémétrie Vétérinaire &amp; Fers Amortisseurs</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Impossible de surmener un cheval Equi'lib ou de lui abîmer les tendons sur l'asphalte :
+            </p>
+            <ul class="text-xs sm:text-sm space-y-1.5">
+              <li><strong>1. Fers composites polyuréthane / hipposandales :</strong> absorbent 60 % des vibrations sur pavés/bitume, antidérapants par temps de pluie et silencieux.</li>
+              <li><strong>2. Tapis IoT temps réel :</strong> mesure fréquence cardiaque, température cutanée et symétrie de foulée (alerte précoce de micro-boiterie).</li>
+              <li><strong>3. Verrouillage algorithmique :</strong> l'application bloque la réservation dès 2h30 cumulées, si T° &gt; 28 °C (canicule) ou en cas de verglas.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Solution 3: Road Safety & Pegasus Crossing -->
+        <article class="rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden flex flex-col shadow-sm">
+          <div class="relative overflow-hidden img-card cursor-pointer" onclick="openModal('assets/pegasus_crossing_paris_1796114921277.jpg', 'Feu Pegasus Crossing à hauteur de cavalier près de la Place de la Bastille et revêtement en résine antidérapante.')">
+            <img src="assets/pegasus_crossing_paris_1796114921277.jpg" alt="Feu Pegasus Crossing équestre à Paris Bastille" class="w-full h-60 object-cover img-zoom" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#144534] text-[#FAF7F0]">Problème #3 : Sécurité Routière &amp; Niveau</span>
+          </div>
+          <div class="p-6 space-y-3 flex-1">
+            <h3 class="font-editorial text-xl font-bold">Permis Equi'lib, Géofencing &amp; Pegasus Crossing</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Inspiré des dispositifs londoniens de Hyde Park adaptés aux boulevards parisiens :
+            </p>
+            <ul class="text-xs sm:text-sm space-y-1.5">
+              <li><strong>1. Certification obligatoire :</strong> accès réservé aux titulaires FFE Galop 2+ ou ayant validé le stage « Cavalier Urbain » (2h en carrière + quiz).</li>
+              <li><strong>2. Équipement de sécurité inclus :</strong> casque NFC ventilé et gilet airbag filaire déverrouillés automatiquement dans le casier de la station.</li>
+              <li><strong>3. Corridors protégés :</strong> bouton d'appel en hauteur (« Pegasus Crossing »), géofencing GPS bloquant l'accès aux axes rapides, bridon de sécurité sans mors agressif.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Solution 4: Stations & Real Estate -->
+        <article class="rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden flex flex-col shadow-sm">
+          <div class="relative overflow-hidden img-card cursor-pointer" onclick="openModal('assets/station_equilib_1796114899370.jpg', 'Station-Relais Equi\'lib aux abords du Bois de Boulogne : mobilier Guimard vert bouteille, toiture solaire, abreuvoir filtré et totem tactile.')">
+            <img src="assets/station_equilib_1796114899370.jpg" alt="Station-Relais Equi'lib à Paris" class="w-full h-60 object-cover img-zoom" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#144534] text-[#FAF7F0]">Problème #4 : Foncier &amp; Stationnement</span>
+          </div>
+          <div class="p-6 space-y-3 flex-1">
+            <h3 class="font-editorial text-xl font-bold">Micro-Stations de Jour + Hubs Périphériques</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Le m² parisien coûte cher : Equi'lib ne construit pas d'écuries géantes dans le 1er arrondissement :
+            </p>
+            <ul class="text-xs sm:text-sm space-y-1.5">
+              <li><strong>1. Emprise compacte :</strong> une Station-Relais (4 stalles ombragées + totem + casiers) occupe seulement ~45 m² (l'équivalent de 3 places de voiture).</li>
+              <li><strong>2. Autonomie énergétique :</strong> toiture photovoltaïque alimentant les abreuvoirs filtrants anti-gel, le totem NFC et le verrouillage des casiers.</li>
+              <li><strong>3. 6 Hubs-Écuries en lisière :</strong> s'appuient sur les infrastructures existantes (Boulogne, Vincennes, Longchamp, La Villette) pour l'hébergement nocturne et les soins.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: SCHEMAS TECHNIQUES & CARTOGRAPHIE -->
+  <section id="schemas" class="py-14 lg:py-20 border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="max-w-3xl space-y-3">
+        <span class="text-xs font-semibold uppercase tracking-widest equilib-emerald-text">04 — Schémas Techniques &amp; Cartographie du Réseau</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold">Architecture complète : Station, Flux 24h &amp; Réseau Parisien</h2>
+        <p class="text-base text-[var(--muted-foreground)]">
+          Visualisation détaillée de l'écosystème physique, biologique et numérique Equi'lib.
+        </p>
+      </div>
+
+      <!-- SCHEMA 1: SVG Station Architecture -->
+      <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-8 space-y-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider equilib-gold-text">Schéma Technique A</span>
+            <h3 class="font-editorial text-xl font-bold">Plan en coupe d'une Station-Relais Connectée (Emprise 11 m × 4,2 m)</h3>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-md border border-[var(--border)] text-[var(--muted-foreground)]">Équivalent 3 places de stationnement auto</span>
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <svg viewBox="0 0 960 360" class="w-full min-w-[700px] h-auto" role="img" aria-label="Schéma technique d'une station-relais Equi'lib">
+            <!-- Ground -->
+            <rect x="20" y="295" width="920" height="22" rx="4" fill="#144534" fill-opacity="0.18" stroke="#2D8664" stroke-width="1.5" />
+            <text x="480" y="310" text-anchor="middle" font-size="12" fill="currentColor" font-weight="600">Dalle drainante antidérapante + tapis caoutchouc amortissant + raccordement eau/biogaz-compost</text>
+
+            <!-- Solar Roof -->
+            <polygon points="70,68 740,48 760,72 50,92" fill="#144534" stroke="#C59B48" stroke-width="2" />
+            <line x1="180" y1="64" x2="170" y2="88" stroke="#C59B48" stroke-width="1" stroke-dasharray="3,3" />
+            <line x1="340" y1="59" x2="330" y2="83" stroke="#C59B48" stroke-width="1" stroke-dasharray="3,3" />
+            <line x1="500" y1="54" x2="490" y2="78" stroke="#C59B48" stroke-width="1" stroke-dasharray="3,3" />
+            <line x1="650" y1="50" x2="640" y2="74" stroke="#C59B48" stroke-width="1" stroke-dasharray="3,3" />
+            <text x="405" y="36" text-anchor="middle" font-size="13" fill="#B88B3A" font-weight="700">Verrière photovoltaïque Guimard (2,4 kWc) — Autonomie borne, eau &amp; éclairage LED</text>
+
+            <!-- Pillars -->
+            <rect x="85" y="88" width="12" height="207" fill="#144534" />
+            <rect x="305" y="81" width="12" height="214" fill="#144534" />
+            <rect x="525" y="75" width="12" height="220" fill="#144534" />
+            <rect x="715" y="69" width="12" height="226" fill="#144534" />
+
+            <!-- Stall 1 -->
+            <rect x="102" y="135" width="198" height="160" rx="6" fill="#C59B48" fill-opacity="0.1" stroke="#C59B48" stroke-width="1.5" />
+            <text x="201" y="158" text-anchor="middle" font-size="13" fill="currentColor" font-weight="700">Stalle A (3,5m × 2,2m)</text>
+            <rect x="115" y="175" width="52" height="32" rx="4" fill="#2D8664" fill-opacity="0.22" stroke="#2D8664" />
+            <text x="141" y="195" text-anchor="middle" font-size="11" fill="currentColor">Abreuvoir</text>
+            <rect x="235" y="170" width="52" height="44" rx="4" fill="#C59B48" fill-opacity="0.25" stroke="#C59B48" />
+            <text x="261" y="196" text-anchor="middle" font-size="11" fill="currentColor">Foin pesé</text>
+            <text x="201" y="242" text-anchor="middle" font-size="12" fill="currentColor" font-weight="600">Cheval #04 (Repos)</text>
+            <text x="201" y="262" text-anchor="middle" font-size="11" fill="#2D8664">● FC 38 bpm | 100% prêt</text>
+
+            <!-- Stall 2 -->
+            <rect x="322" y="135" width="198" height="160" rx="6" fill="#2D8664" fill-opacity="0.08" stroke="#2D8664" stroke-width="1.5" />
+            <text x="421" y="158" text-anchor="middle" font-size="13" fill="currentColor" font-weight="700">Stalle B (Brumisation)</text>
+            <rect x="335" y="175" width="52" height="32" rx="4" fill="#2D8664" fill-opacity="0.22" stroke="#2D8664" />
+            <text x="361" y="195" text-anchor="middle" font-size="11" fill="currentColor">Eau 12°C</text>
+            <rect x="455" y="170" width="52" height="44" rx="4" fill="#C59B48" fill-opacity="0.25" stroke="#C59B48" />
+            <text x="481" y="196" text-anchor="middle" font-size="11" fill="currentColor">Pierre sel</text>
+            <text x="421" y="242" text-anchor="middle" font-size="12" fill="currentColor" font-weight="600">Cheval #14 (Pause 30m)</text>
+            <text x="421" y="262" text-anchor="middle" font-size="11" fill="#B88B3A">◐ Récupération active</text>
+
+            <!-- Technical Locker & Waste Zone -->
+            <rect x="542" y="125" width="168" height="170" rx="6" fill="#144534" fill-opacity="0.12" stroke="#144534" stroke-width="1.5" />
+            <text x="626" y="148" text-anchor="middle" font-size="13" fill="currentColor" font-weight="700">Zone Technique</text>
+            <rect x="556" y="164" width="140" height="36" rx="4" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.25" />
+            <text x="626" y="186" text-anchor="middle" font-size="11" fill="currentColor">Casiers Casques + Airbags</text>
+            <rect x="556" y="208" width="140" height="36" rx="4" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.25" />
+            <text x="626" y="230" text-anchor="middle" font-size="11" fill="currentColor">Bac Or Noir (étanche, filtré)</text>
+            <rect x="556" y="252" width="140" height="32" rx="4" fill="#2D8664" fill-opacity="0.2" stroke="#2D8664" />
+            <text x="626" y="272" text-anchor="middle" font-size="11" fill="currentColor">Kit brossage &amp; désinfectant</text>
+
+            <!-- Totem & Cargo Bike -->
+            <rect x="760" y="150" width="70" height="145" rx="8" fill="#144534" stroke="#C59B48" stroke-width="2" />
+            <rect x="772" y="166" width="46" height="58" rx="4" fill="#FAF7F0" />
+            <text x="795" y="191" text-anchor="middle" font-size="11" fill="#144534" font-weight="700">TOTEM</text>
+            <text x="795" y="207" text-anchor="middle" font-size="11" fill="#144534">NFC</text>
+            <circle cx="795" cy="248" r="14" fill="#C59B48" />
+            <text x="795" y="252" text-anchor="middle" font-size="10" fill="#144534" font-weight="700">QR</text>
+
+            <rect x="850" y="220" width="85" height="75" rx="8" fill="#2D8664" fill-opacity="0.16" stroke="#2D8664" stroke-dasharray="4,2" />
+            <text x="892" y="252" text-anchor="middle" font-size="11" fill="currentColor" font-weight="700">Borne Cargo</text>
+            <text x="892" y="268" text-anchor="middle" font-size="11" fill="currentColor">Equi-Clean</text>
+
+            <!-- Footer caption inside SVG -->
+            <text x="480" y="346" text-anchor="middle" font-size="12" fill="currentColor" fill-opacity="0.75">Contrôle permanent par Agent Ambassadeur aux heures de pointe + télésurveillance vétérinaire 24/7</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- SCHEMA 2: SVG Daily Circular Loop -->
+      <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-8 space-y-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider equilib-emerald-text">Schéma Technique B</span>
+            <h3 class="font-editorial text-xl font-bold">Cycle Quotidien du Cheval &amp; Boucle Économie Circulaire (24h)</h3>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-md border border-[var(--border)] text-[var(--muted-foreground)]">Maximum 2h30 de selle / 24h</span>
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <svg viewBox="0 0 960 280" class="w-full min-w-[720px] h-auto" role="img" aria-label="Cycle quotidien et économie circulaire Equi'lib">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#C59B48" />
+              </marker>
+            </defs>
+
+            <!-- 5 Steps top row -->
+            <rect x="20" y="30" width="160" height="96" rx="12" fill="#144534" fill-opacity="0.14" stroke="#2D8664" stroke-width="1.5" />
+            <text x="100" y="55" text-anchor="middle" font-size="12" fill="#2D8664" font-weight="700">1. HUB-ÉCURIE (07h00)</text>
+            <text x="100" y="76" text-anchor="middle" font-size="12" fill="currentColor">Pansage, visite sabots,</text>
+            <text x="100" y="94" text-anchor="middle" font-size="12" fill="currentColor">pose tapis IoT &amp; sac</text>
+            <text x="100" y="112" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.7">Van Bio-GNV / Piste</text>
+
+            <line x1="184" y1="78" x2="212" y2="78" stroke="#C59B48" stroke-width="2" marker-end="url(#arrow)" />
+
+            <rect x="216" y="30" width="160" height="96" rx="12" fill="#144534" fill-opacity="0.14" stroke="#2D8664" stroke-width="1.5" />
+            <text x="296" y="55" text-anchor="middle" font-size="12" fill="#2D8664" font-weight="700">2. STATION (08h30)</text>
+            <text x="296" y="76" text-anchor="middle" font-size="12" fill="currentColor">Badge NFC cavalier</text>
+            <text x="296" y="94" text-anchor="middle" font-size="12" fill="currentColor">(Galop 2+ vérifié)</text>
+            <text x="296" y="112" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.7">Casque &amp; airbag déverrouillés</text>
+
+            <line x1="380" y1="78" x2="408" y2="78" stroke="#C59B48" stroke-width="2" marker-end="url(#arrow)" />
+
+            <rect x="412" y="30" width="160" height="96" rx="12" fill="#C59B48" fill-opacity="0.16" stroke="#C59B48" stroke-width="1.5" />
+            <text x="492" y="55" text-anchor="middle" font-size="12" fill="#B88B3A" font-weight="700">3. TRAJET (30-60 min)</text>
+            <text x="492" y="76" text-anchor="middle" font-size="12" fill="currentColor">Corridor vert géofencé</text>
+            <text x="492" y="94" text-anchor="middle" font-size="12" fill="currentColor">Pas / Petit trot encadré</text>
+            <text x="492" y="112" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.7">Collecte crottin en marche</text>
+
+            <line x1="576" y1="78" x2="604" y2="78" stroke="#C59B48" stroke-width="2" marker-end="url(#arrow)" />
+
+            <rect x="608" y="30" width="160" height="96" rx="12" fill="#144534" fill-opacity="0.14" stroke="#2D8664" stroke-width="1.5" />
+            <text x="688" y="55" text-anchor="middle" font-size="12" fill="#2D8664" font-weight="700">4. RELAIS &amp; PAUSE</text>
+            <text x="688" y="76" text-anchor="middle" font-size="12" fill="currentColor">Dépôt station d'arrivée</text>
+            <text x="688" y="94" text-anchor="middle" font-size="12" fill="currentColor">Eau + foin + repos 45 min</text>
+            <text x="688" y="112" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.7">Rotation après 2h30 max</text>
+
+            <line x1="772" y1="78" x2="800" y2="78" stroke="#C59B48" stroke-width="2" marker-end="url(#arrow)" />
+
+            <rect x="804" y="30" width="136" height="96" rx="12" fill="#144534" fill-opacity="0.22" stroke="#C59B48" stroke-width="1.5" />
+            <text x="872" y="55" text-anchor="middle" font-size="12" fill="#B88B3A" font-weight="700">5. SOIR (18h30)</text>
+            <text x="872" y="76" text-anchor="middle" font-size="12" fill="currentColor">Retour au Hub-Écurie</text>
+            <text x="872" y="94" text-anchor="middle" font-size="12" fill="currentColor">Douche, soins, pré</text>
+            <text x="872" y="112" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.7">2 jours repos / sem.</text>
+
+            <!-- Bottom Circular Waste Loop -->
+            <path d="M 492 132 L 492 172" stroke="#2D8664" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+            <path d="M 688 132 L 688 172" stroke="#2D8664" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+
+            <rect x="140" y="178" width="680" height="82" rx="12" fill="#2D8664" fill-opacity="0.1" stroke="#2D8664" stroke-width="1.5" />
+            <text x="480" y="202" text-anchor="middle" font-size="13" fill="#2D8664" font-weight="700">BOUCLE ÉCONOMIE CIRCULAIRE « OR NOIR EQUI'LIB » (7 tonnes / cheval / an)</text>
+            <text x="480" y="224" text-anchor="middle" font-size="12" fill="currentColor">Collecteurs + Litière paille → Méthaniseur francilien (Biogaz Bio-GNV pour les vans de transport Equi'lib)</text>
+            <text x="480" y="244" text-anchor="middle" font-size="12" fill="currentColor">+ Digestat &amp; Compost normé NF U44-051 → Serres municipales, parcs parisiens &amp; maraîchage urbain</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- SCHEMA 3: App NFC + Interactive Corridor Map -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-7 rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden flex flex-col shadow-sm">
+          <div class="relative overflow-hidden img-card cursor-pointer" onclick="openModal('assets/paris_corridors_aerial_1796114945637.jpg', 'Carte du réseau cible Equi\'lib Paris : les deux poumons verts (Boulogne et Vincennes) reliés par les Berges de Seine et la Coulée Verte.')">
+            <img src="assets/paris_corridors_aerial_1796114945637.jpg" alt="Carte des corridors équestres Equi'lib à Paris" class="w-full h-72 object-cover img-zoom" />
+          </div>
+          <div class="p-6 space-y-4 flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-editorial text-xl font-bold">Sélecteur interactif des 3 Corridors Parisiens</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">Cliquez pour explorer</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="selectCorridor('ouest')" data-cor="ouest" class="cor-btn tab-active px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)]">Corridor Ouest (Pilote)</button>
+              <button onclick="selectCorridor('est')" data-cor="est" class="cor-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)]">Corridor Est (Pilote)</button>
+              <button onclick="selectCorridor('seine')" data-cor="seine" class="cor-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)]">Jonction Seine (Phase 2)</button>
+            </div>
+            <div id="corridor-detail" class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm space-y-1.5">
+              <div class="font-bold equilib-emerald-text">Corridor Ouest : Bois de Boulogne ↔ Longchamp ↔ Muette ↔ Trocadéro (31 km utilisables)</div>
+              <p class="text-[var(--muted-foreground)]">S'appuie immédiatement sur les 28 km de pistes cavalières du Bois de Boulogne + 3 km d'allées sablées vers Trocadéro. 3 stations-relais prévues dès le Pilote M1.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden flex flex-col shadow-sm">
+          <div class="relative overflow-hidden img-card cursor-pointer" onclick="openModal('assets/equilib_app_totem_1796114945121.jpg', 'Application mobile Equi\'lib NFC : validation du niveau Galop 2, état de forme biométrique du cheval en temps réel (98% reposé) et déverrouillage du casier de sécurité.')">
+            <img src="assets/equilib_app_totem_1796114945121.jpg" alt="Application Equi'lib NFC sur totem station" class="w-full h-72 object-cover img-zoom" />
+          </div>
+          <div class="p-6 space-y-3 flex-1">
+            <span class="text-xs font-bold uppercase tracking-wider equilib-gold-text">Expérience Utilisateur &amp; IoT</span>
+            <h3 class="font-editorial text-xl font-bold">Déverrouillage biométrique &amp; Passeport Cavalier</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              En un tap NFC sur le totem en laiton brossé (ou via Pass Navigo Liberté+), l'utilisateur consulte la fiche de son cheval (#14 Lutèce : tempérament calme, taux de repos 98 %, temps restant autorisé), récupère son casque désinfecté aux UV et active le suivi GPS géofencé.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)]">Badge NFC / Navigo</span>
+              <span class="px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)]">Score fatigue live</span>
+              <span class="px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)]">Bouton SOS Vétérinaire</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: BIENFAITS SUR L'EMPLOI -->
+  <section id="emploi" class="py-14 lg:py-20 border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="text-xs font-semibold uppercase tracking-widest equilib-emerald-text">05 — Impact Social &amp; Création d'Emplois</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold">Des métiers de soin et d'artisanat 100 % non délocalisables</h2>
+          <p class="text-base text-[var(--muted-foreground)] leading-relaxed">
+            Contrairement aux plateformes numériques purement automatisées, prendre soin du vivant génère massivement de l'emploi qualifié et de l'insertion professionnelle au cœur de l'Île-de-France et dans nos campagnes françaises.
+          </p>
+
+          <div class="grid grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-sm">
+              <div class="font-editorial text-3xl font-bold equilib-emerald-text">26 ETP</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">Emplois directs dès le Pilote (45 chevaux)</div>
+            </div>
+            <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-sm">
+              <div class="font-editorial text-3xl font-bold equilib-gold-text">148 ETP</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">Emplois directs à l'échelle Paris (300 chevaux)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden img-card cursor-pointer shadow-sm" onclick="openModal('assets/groom_care_stables_1796114920968.jpg', 'Équipe pluridisciplinaire dans un Hub-Écurie parisien : jeunes palefreniers-soigneurs, vétérinaire avec suivi tablette et contrôle des hipposandales.')">
+          <img src="assets/groom_care_stables_1796114920968.jpg" alt="Palefreniers et vétérinaire dans une écurie Equi'lib" class="w-full h-72 object-cover img-zoom" />
+          <div class="p-4 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+            <strong>Ratio d'encadrement :</strong> 1 soigneur-palefrenier dédié pour 6 chevaux maximum, épaulé par des vétérinaires et maréchaux-ferrants en poste fixe.
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Jobs Breakdown -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 shadow-sm">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold uppercase equilib-emerald-text">Palefreniers &amp; Soigneurs</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded equilib-badge">62 ETP (cible)</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            Pansage matinal, alimentation, paillage, surveillance comportementale, rotation des chevaux aux prés. Passerelles d'insertion et d'apprentissage avec l'AFASEC et les Missions Locales parisiennes.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 shadow-sm">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold uppercase equilib-emerald-text">Ambassadeurs de Station</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded equilib-badge">34 ETP (cible)</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            Moniteurs diplômés BPJEPS / Animateurs en station : vérification du niveau des cavaliers, aide à la mise en selle, sensibilisation du public et encadrement des créneaux découverte.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 shadow-sm">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold uppercase equilib-gold-text">Logistique &amp; Equi-Clean</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded equilib-gold-badge">22 ETP (cible)</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            Chauffeurs-convoyeurs (CAPTAV) sur vans Bio-GNV, agents à vélo-cargo électrique Equi-Clean pour la collecte propreté et le transfert vers les unités de compostage/méthanisation.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 shadow-sm">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold uppercase equilib-gold-text">Santé Équine &amp; Maréchalerie</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded equilib-gold-badge">16 ETP (cible)</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            Vétérinaires salariés/référents, maréchaux-ferrants spécialisés en ferrure amortissante urbaine, ostéopathes et dentistes équins assurant un suivi mensuel systématique.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 shadow-sm">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold uppercase equilib-emerald-text">Tech, IoT &amp; Exploitation</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded equilib-badge">14 ETP (cible)</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            Ingénieurs télémétrie biométrique, maintenance des totems solaires/NFC, régulation temps réel du PC Exploitation et relation usagers.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 shadow-sm">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold uppercase equilib-gold-text">Filière Agricole &amp; Sellerie</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded equilib-gold-badge">~95 emplois indirects</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            Achat annuel de ~1 200 tonnes de foin et paille en circuit court (Seine-et-Marne, Yvelines, Eure), éleveurs de races françaises (Normandie, Somme, Ariège) et selliers-harnacheurs français.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: BUDGET & SIMULATEUR INTERACTIF -->
+  <section id="budget" class="py-14 lg:py-20 border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-3xl space-y-3">
+        <span class="text-xs font-semibold uppercase tracking-widest equilib-emerald-text">06 — Modèle Économique &amp; Simulateur Budgétaire</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold">Proposition de Budget Réaliste &amp; Simulateur Interactif</h2>
+        <p class="text-base text-[var(--muted-foreground)]">
+          Chiffrage fondé sur les coûts réels de la filière équine française (IFCE : ~7 800 €/cheval/an en pension/soins hors masse salariale) et des infrastructures de mobilité parisiennes. Ajustez les paramètres pour tester le Pilote ou le déploiement métropolitain.
+        </p>
+      </div>
+
+      <!-- Interactive Simulator -->
+      <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-8 space-y-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
+          <div>
+            <h3 class="font-editorial text-xl font-bold">Simulateur Financier Equi'lib</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Modélisez en direct le CAPEX, l'OPEX, les recettes et la subvention nette.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="applyPreset('pilote')" class="px-3 py-1.5 rounded-lg text-xs font-semibold equilib-accent-bg hover:opacity-90">Preset : Pilote (45 ch.)</button>
+            <button onclick="applyPreset('paris')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] hover:border-[#2D8664]">Preset : Paris Complet (300 ch.)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Sliders -->
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <label for="sim-horses">Taille de la cavalerie (chevaux)</label>
+                <span id="val-horses" class="font-mono equilib-emerald-text">45 chevaux</span>
+              </div>
+              <input id="sim-horses" type="range" min="20" max="400" step="5" value="45" class="w-full equilib-range" oninput="updateBudget()" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <label for="sim-stations">Stations-Relais connectées</label>
+                <span id="val-stations" class="font-mono equilib-emerald-text">6 stations</span>
+              </div>
+              <input id="sim-stations" type="range" min="4" max="32" step="1" value="6" class="w-full equilib-range" oninput="updateBudget()" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <label for="sim-rides">Trajets moyens / cheval / jour actif</label>
+                <span id="val-rides" class="font-mono equilib-gold-text">2.3 trajets</span>
+              </div>
+              <input id="sim-rides" type="range" min="1.2" max="3.2" step="0.1" value="2.3" class="w-full equilib-range" oninput="updateBudget()" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <label for="sim-price">Recette moyenne / trajet (mix abo + tourisme)</label>
+                <span id="val-price" class="font-mono equilib-gold-text">22 €</span>
+              </div>
+              <input id="sim-price" type="range" min="12" max="36" step="1" value="22" class="w-full equilib-range" oninput="updateBudget()" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <label for="sim-sub">Contribution DSP Ville / Mécénat (% OPEX)</label>
+                <span id="val-sub" class="font-mono equilib-emerald-text">20 %</span>
+              </div>
+              <input id="sim-sub" type="range" min="0" max="45" step="5" value="20" class="w-full equilib-range" oninput="updateBudget()" />
+            </div>
+          </div>
+
+          <!-- Dynamic Output Metrics & Visual Bar -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">CAPEX Initial</div>
+                <div id="out-capex" class="font-editorial text-xl font-bold mt-1">—</div>
+                <div class="text-[11px] text-[var(--muted-foreground)]">Chevaux, stations, hubs</div>
+              </div>
+              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">OPEX Annuel</div>
+                <div id="out-opex" class="font-editorial text-xl font-bold mt-1">—</div>
+                <div class="text-[11px] text-[var(--muted-foreground)]">Soins, salaires, vans</div>
+              </div>
+              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">Recettes Propres</div>
+                <div id="out-rev" class="font-editorial text-xl font-bold equilib-emerald-text mt-1">—</div>
+                <div class="text-[11px] text-[var(--muted-foreground)]">Trajets + abos + compost</div>
+              </div>
+              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">Résultat Net + DSP</div>
+                <div id="out-net" class="font-editorial text-xl font-bold equilib-gold-text mt-1">—</div>
+                <div id="out-jobs" class="text-[11px] text-[var(--muted-foreground)]">— ETP directs</div>
+              </div>
+            </div>
+
+            <!-- Dynamic Stacked Bar Visualization -->
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">
+              <div class="flex justify-between text-xs font-semibold">
+                <span>Équilibre financier annuel (OPEX vs Recettes + DSP)</span>
+                <span id="out-coverage" class="equilib-emerald-text">Taux de couverture : —</span>
+              </div>
+              <div class="space-y-2">
+                <div>
+                  <div class="flex justify-between text-[11px] text-[var(--muted-foreground)] mb-1">
+                    <span>Coûts d'exploitation (OPEX)</span>
+                    <span id="bar-opex-label">—</span>
+                  </div>
+                  <div class="w-full h-4 rounded-full bg-[var(--card)] overflow-hidden border border-[var(--border)]">
+                    <div id="bar-opex" class="h-full bg-[#B88B3A] transition-all duration-300" style="width: 75%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-[11px] text-[var(--muted-foreground)] mb-1">
+                    <span>Recettes commerciales + Valorisation Or Noir + Contribution DSP</span>
+                    <span id="bar-rev-label">—</span>
+                  </div>
+                  <div class="w-full h-4 rounded-full bg-[var(--card)] overflow-hidden border border-[var(--border)] flex">
+                    <div id="bar-rev" class="h-full bg-[#2D8664] transition-all duration-300" style="width: 60%"></div>
+                    <div id="bar-sub" class="h-full bg-[#C59B48]/70 transition-all duration-300" style="width: 15%"></div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-[11px] text-[var(--muted-foreground)] pt-1">
+                Hypothèses prudentes : 250 jours actifs/an par cheval (5j/7 avec rotation), +12 % de revenus annexes (abonnements mensuels, cours en carrière matinaux, vente de compost et sponsoring éthique).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reference Budget Tables (Pilote vs Paris Complet) + Pricing Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden shadow-sm">
+          <div class="p-5 border-b border-[var(--border)]">
+            <h3 class="font-editorial text-lg font-bold">Ventilation détaillée du CAPEX &amp; OPEX de référence</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-3 px-4">Poste budgétaire</th>
+                  <th class="py-3 px-4">Pilote (45 ch. / 6 st.)</th>
+                  <th class="py-3 px-4">Paris Cible (300 ch. / 24 st.)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border)]">
+                <tr>
+                  <td class="py-2.5 px-4 font-semibold">Acquisition + désensibilisation 6 mois (8 k€/cheval)</td>
+                  <td class="py-2.5 px-4">360 k€</td>
+                  <td class="py-2.5 px-4">2 400 k€</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-semibold">Stations-Relais solaires NFC (105 k€/station)</td>
+                  <td class="py-2.5 px-4">630 k€</td>
+                  <td class="py-2.5 px-4">2 520 k€</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-semibold">Aménagement Hubs-Écuries &amp; Pistes de liaison</td>
+                  <td class="py-2.5 px-4">480 k€ (2 hubs)</td>
+                  <td class="py-2.5 px-4">3 100 k€ (6 hubs)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-semibold">Vans Bio-GNV, vélos-cargos, sellerie &amp; IoT</td>
+                  <td class="py-2.5 px-4">380 k€</td>
+                  <td class="py-2.5 px-4">1 680 k€</td>
+                </tr>
+                <tr class="bg-[#144534]/10 font-bold">
+                  <td class="py-2.5 px-4">TOTAL INVESTISSEMENT (CAPEX)</td>
+                  <td class="py-2.5 px-4">1,85 M€</td>
+                  <td class="py-2.5 px-4">9,70 M€</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-semibold">Entretien chevaux (fourrage, maréchalerie, véto, litière)</td>
+                  <td class="py-2.5 px-4">360 k€/an</td>
+                  <td class="py-2.5 px-4">2 340 k€/an</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-semibold">Masse salariale chargée (soigneurs, coachs, clean)</td>
+                  <td class="py-2.5 px-4">1 090 k€/an</td>
+                  <td class="py-2.5 px-4">6 210 k€/an</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-semibold">Assurances RC, énergie, tech, maintenance voirie</td>
+                  <td class="py-2.5 px-4">240 k€/an</td>
+                  <td class="py-2.5 px-4">1 150 k€/an</td>
+                </tr>
+                <tr class="bg-[#C59B48]/12 font-bold">
+                  <td class="py-2.5 px-4">TOTAL EXPLOITATION (OPEX / AN)</td>
+                  <td class="py-2.5 px-4">1,69 M€/an</td>
+                  <td class="py-2.5 px-4">9,70 M€/an</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tarification Card -->
+        <div class="lg:col-span-5 p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-5 shadow-sm">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider equilib-gold-text">Grille Tarifaire Équilibrée</span>
+            <h3 class="font-editorial text-lg font-bold mt-1">Péréquation sociale : les touristes financent l'accès populaire</h3>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex justify-between items-center gap-3">
+              <div>
+                <div class="font-bold">Pass Navigo / Résident Paris (-26 ans &amp; solidaires)</div>
+                <div class="text-[var(--muted-foreground)]">Abonnement 19 €/mois (2 trajets de 30 min inclus)</div>
+              </div>
+              <span class="font-editorial text-lg font-bold equilib-emerald-text shrink-0">12 € / 30m</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex justify-between items-center gap-3">
+              <div>
+                <div class="font-bold">Abonné Equi'lib Classique</div>
+                <div class="text-[var(--muted-foreground)]">Abonnement 35 €/mois + assurance FFE incluse</div>
+              </div>
+              <span class="font-editorial text-lg font-bold equilib-emerald-text shrink-0">16 € / 45m</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex justify-between items-center gap-3">
+              <div>
+                <div class="font-bold">Découverte / Touriste (avec Moniteur)</div>
+                <div class="text-[var(--muted-foreground)]">Balade guidée 1h Boulogne, Berges ou Vincennes</div>
+              </div>
+              <span class="font-editorial text-lg font-bold equilib-gold-text shrink-0">39 € / 1h</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex justify-between items-center gap-3">
+              <div>
+                <div class="font-bold">Médiation &amp; Équithérapie (Écoles / Hôpitaux)</div>
+                <div class="text-[var(--muted-foreground)]">Créneaux réservés 9h–11h mardi &amp; jeudi</div>
+              </div>
+              <span class="font-editorial text-lg font-bold equilib-emerald-text shrink-0">Subventionné</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: PROPOSITION DE PILOTE 12 MOIS -->
+  <section id="pilote" class="py-14 lg:py-20 border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-3xl space-y-3">
+        <span class="text-xs font-semibold uppercase tracking-widest equilib-emerald-text">07 — Feuille de Route Opérationnelle</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold">Proposition de Pilote sur 12 Mois : « Phase 0 — L'Élan Vert »</h2>
+        <p class="text-base text-[var(--muted-foreground)]">
+          Un déploiement progressif, réversible et scientifiquement audité sur deux pôles parisiens emblématiques avant tout vote d'extension.
+        </p>
+      </div>
+
+      <!-- Pilot Scope Summary -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 shadow-sm">
+          <div class="text-xs font-bold uppercase equilib-gold-text">Périmètre Géographique</div>
+          <h3 class="font-editorial text-lg font-bold">2 Pôles Naturels Éprouvés</h3>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            <strong>• Pôle Ouest :</strong> Hub Bois de Boulogne + 3 stations (Longchamp, Porte de la Muette, Trocadéro).<br />
+            <strong>• Pôle Est :</strong> Hub Bois de Vincennes (Cartoucherie/Bayard) + 3 stations (Porte Dorée, Reuilly, Bastille-Célestins).
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 shadow-sm">
+          <div class="text-xs font-bold uppercase equilib-emerald-text">Moyens Déployés</div>
+          <h3 class="font-editorial text-lg font-bold">45 Chevaux &amp; 26 ETP</h3>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            <strong>• 45 chevaux</strong> (15 en roulement actif/jour sur 6 stations, 15 en demi-service, 15 au repos au pré).<br />
+            <strong>• 2 vans Bio-GNV</strong> + <strong>4 vélos-cargos Equi-Clean</strong>.<br />
+            <strong>• Budget net pilote :</strong> 1,85 M€ CAPEX (cofinancé mécénat + BPI) et ~340 k€ d'apport public annuel max.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 shadow-sm">
+          <div class="text-xs font-bold uppercase equilib-gold-text">Gouvernance &amp; Contrôle</div>
+          <h3 class="font-editorial text-lg font-bold">Comité Éthique Indépendant</h3>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            Co-piloté par la Ville de Paris, la FFE, l'IFCE, un représentant vétérinaire indépendant (ENVA Maisons-Alfort) et des associations de protection animale (LFDA / WelFarm). Droit de veto sanitaire immédiat.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4-Quarter Timeline -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 shadow-sm">
+          <span class="inline-block px-2.5 py-0.5 rounded text-xs font-bold equilib-accent-bg">T1 • Mois 1 à 3</span>
+          <h4 class="font-editorial text-base font-bold">Homologation &amp; Préparation</h4>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            Arrêtés de voirie, installation des 6 Stations-Relais solaires, sélection et désensibilisation urbaine des 45 chevaux avec les instructeurs de Maisons-Laffitte et de la Garde Républicaine.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 shadow-sm">
+          <span class="inline-block px-2.5 py-0.5 rounded text-xs font-bold equilib-accent-bg">T2 • Mois 4 à 6</span>
+          <h4 class="font-editorial text-base font-bold">Bêta Fermée (Galop 3+)</h4>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            Ouverture à 400 bêta-testeurs licenciés FFE. Calibration des collecteurs de crottin, rodage des vélos-cargos Equi-Clean et ajustement de la télémétrie biométrique.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 shadow-sm">
+          <span class="inline-block px-2.5 py-0.5 rounded text-xs font-bold equilib-accent-bg">T3 • Mois 7 à 9</span>
+          <h4 class="font-editorial text-base font-bold">Ouverture Grand Public</h4>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            Lancement du « Permis Equi'lib » (stage urbain 2h), balades touristiques encadrées à Trocadéro et Bastille, premiers créneaux scolaires et EHPAD le matin.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 shadow-sm">
+          <span class="inline-block px-2.5 py-0.5 rounded text-xs font-bold bg-[#C59B48] text-[#144534]">T4 • Mois 10 à 12</span>
+          <h4 class="font-editorial text-base font-bold">Audit Indépendant &amp; Go/No-Go</h4>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            Publication transparente des KPIs (bien-être vétérinaire, propreté, accidentologie, bilan financier). Décision du Conseil de Paris pour l'extension Phase 2 (Jonction Berges de Seine).
+          </p>
+        </div>
+      </div>
+
+      <!-- Go / No-Go Criteria -->
+      <div class="p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-sm">
+        <h3 class="font-editorial text-lg font-bold mb-4">Critères stricts de validation « Go / No-Go » au Mois 12</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-bold equilib-emerald-text">Bien-être Vétérinaire ≥ 95 %</div>
+            <p class="text-[var(--muted-foreground)] mt-1">Absence de boiterie chronique, score de stress comportemental nul, prise de poids/état corporel optimal.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-bold equilib-emerald-text">Propreté Voirie ≥ 99 %</div>
+            <p class="text-[var(--muted-foreground)] mt-1">Moins de 1 % de déjections non captées, délai d'intervention Equi-Clean inférieur à 15 minutes.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-bold equilib-gold-text">Zéro Accident Grave</div>
+            <p class="text-[var(--muted-foreground)] mt-1">Aucune collision impliquant un tiers piéton ou cycliste ; respect à 100 % des zones géofencées.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-bold equilib-gold-text">Fréquentation ≥ 2,1 trajets/j</div>
+            <p class="text-[var(--muted-foreground)] mt-1">Validation de l'équilibre économique et acceptabilité riveraine mesurée par enquête publique (&gt; 75 % d'avis positifs).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: GALERIE VISUELLE COMPLETE -->
+  <section id="galerie" class="py-14 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span class="text-xs font-semibold uppercase tracking-widest equilib-emerald-text">08 — Galerie Complète du Projet (12 Visuels)</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold">L'univers Equi'lib en images</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">Cliquez sur n'importe quelle image pour l'ouvrir en grand format.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="gallery-grid"></div>
+
+      <!-- Executive Closing Pitch Card -->
+      <div class="mt-12 p-6 sm:p-10 rounded-2xl equilib-accent-bg shadow-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#E5C277]">Synthèse Pitch — Pourquoi investir ou voter Equi'lib ?</span>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#FAF7F0]">
+              Paris a inventé Vélib' en 2007 et inspiré le monde entier. En 2027, Paris peut inventer la première mobilité vivante, circulaire et apaisée.
+            </h2>
+            <p class="text-sm text-[#FAF7F0]/85 leading-relaxed">
+              Equi'lib réconcilie patrimoine, écologie radicale (zéro lithium, économie circulaire <em>Or Noir</em>), création d'emplois non délocalisables et santé mentale urbaine. Avec un pilote pragmatique de 45 chevaux à 1,85 M€ d'investissement initial, la capitale dispose d'un démonstrateur unique au monde, sûr, propre et exemplaire sur le plan du bien-être animal.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex flex-col gap-3">
+            <div class="p-4 rounded-xl bg-white/10 border border-white/20 text-xs space-y-1.5 text-[#FAF7F0]">
+              <div class="font-bold text-[#E5C277]">Prêt pour le Comité de Pilotage :</div>
+              <div>✓ Étude juridique &amp; Code de la route validée</div>
+              <div>✓ Design Stations &amp; IoT spécifié</div>
+              <div>✓ Modèle financier OPEX/CAPEX équilibré</div>
+              <div>✓ Protocole vétérinaire ENVA / FFE prêt</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-[var(--border)] py-8 text-center text-xs text-[var(--muted-foreground)]">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <img src="assets/equilib_logo_1796114895332.jpg" alt="Logo Equi'lib" class="w-6 h-6 rounded-full object-cover" />
+        <span class="font-editorial font-bold text-[var(--foreground)]">EQUI'LIB PARIS</span>
+        <span>— Dossier de faisabilité prospective</span>
+      </div>
+      <div>Conçu pour la mobilité douce, le bien-être équin et les emplois franciliens.</div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="img-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" onclick="closeModal(event)">
+    <div class="relative max-w-4xl w-full rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <button onclick="closeModal()" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/70 text-white flex items-center justify-center text-lg hover:bg-black transition-colors" aria-label="Fermer">✕</button>
+      <img id="modal-img" src="" alt="" class="w-full max-h-[75vh] object-contain bg-black/90" />
+      <div id="modal-caption" class="p-4 text-sm text-[var(--foreground)] border-t border-[var(--border)]"></div>
+    </div>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isDark = root.classList.toggle('dark');
+      document.getElementById('theme-toggle').textContent = isDark ? 'Mode clair' : 'Mode sombre';
+    }
+
+    const benefitData = {
+      ecologie: {
+        badge: 'Impact Environnemental',
+        title: 'Zéro batterie lithium, zéro pneu, 100 % circulaire',
+        desc: "Là où la micromobilité électrique consomme des terres rares, génère des déchets de batteries et s'use en 18 à 36 mois, un cheval Equi'lib a une carrière active apaisée de <strong>10 à 12 ans</strong>, suivie d'une retraite financée en prairie normande.",
+        points: [
+          '<strong>Bilan carbone négatif à l’échelle du sol :</strong> le fumier composté régénère l’humus des parcs parisiens et stocke du carbone.',
+          '<strong>Entretien doux des sous-bois :</strong> le passage régulé au pas entretient les allées forestières sans engins thermiques.',
+          '<strong>Silence acoustique :</strong> ~52 dB au pas avec fers polyuréthane, contre 80 dB pour le trafic routier.'
+        ]
+      },
+      sante: {
+        badge: 'Santé Publique & Slow City',
+        title: 'Un antidote vivant contre le stress et la sédentarité urbaine',
+        desc: "Monter à cheval même au pas active les muscles profonds du dos, la proprioception et le gainage (300 à 400 kcal/h), tout en déclenchant une baisse mesurée du cortisol et de l'anxiété citadine.",
+        points: [
+          '<strong>Connexion animale en hyper-centre :</strong> retisse un lien sensible au vivant pour des millions d’urbains isolés de la nature.',
+          '<strong>Vitesse apaisée (6–12 km/h) :</strong> impose naturellement une décélération bienveillante sur les axes partagés.',
+          '<strong>Air purifié sur les corridors verts :</strong> trajets pensés loin du trafic dense, sous canopée arborée.'
+        ]
+      },
+      social: {
+        badge: 'Inclusion & Rayonnement',
+        title: 'Démocratiser l’équitation et rayonner à l’international',
+        desc: "Souvent perçue comme élitiste ou lointaine, l'équitation devient accessible dès 12 € avec Pass Navigo. Le matin en semaine, la cavalerie sert les écoles, hôpitaux et EHPAD parisiens.",
+        points: [
+          '<strong>Péréquation tarifaire :</strong> le tarif touristique (39 €/h) subventionne directement les sorties des jeunes Parisiens et seniors.',
+          '<strong>Équithérapie municipale :</strong> 15 % des créneaux réservés aux structures médico-sociales et scolaires de Paris.',
+          '<strong>Vitrine mondiale unique :</strong> après les JO équestres de Versailles 2024, Paris reste la capitale mondiale du cheval urbain durable.'
+        ]
+      }
+    };
+
+    function switchBenefitTab(key) {
+      document.querySelectorAll('.benefit-tab').forEach(btn => {
+        if (btn.dataset.tab === key) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('bg-[var(--card)]');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('bg-[var(--card)]');
+        }
+      });
+      const d = benefitData[key];
+      document.getElementById('benefit-content').innerHTML = `
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold equilib-badge">${d.badge}</span>
+        <h3 class="font-editorial text-2xl font-bold">${d.title}</h3>
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">${d.desc}</p>
+        <ul class="space-y-2.5 text-sm">
+          ${d.points.map(p => `
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full equilib-accent-bg flex items-center justify-center text-xs shrink-0 mt-0.5">✓</span>
+              <span>${p}</span>
+            </li>
+          `).join('')}
+        </ul>
+      `;
+    }
+
+    const corridors = {
+      ouest: {
+        title: 'Corridor Ouest : Bois de Boulogne ↔ Longchamp ↔ Muette ↔ Trocadéro (31 km utilisables)',
+        text: 'S’appuie immédiatement sur les 28 km de pistes cavalières existantes du Bois de Boulogne + 3 km d’allées sablées vers Trocadéro. 3 Stations-Relais dès le Pilote M1.'
+      },
+      est: {
+        title: 'Corridor Est : Bois de Vincennes ↔ Porte Dorée ↔ Coulée Verte ↔ Bastille-Célestins (26 km)',
+        text: 'Relie les centres équestres historiques de Vincennes (22 km de pistes) au Quartier des Célestins (Garde Républicaine) via l’axe végétalisé Porte Dorée – Reuilly.'
+      },
+      seine: {
+        title: 'Jonction Rives de Seine : Trocadéro ↔ Concorde ↔ Louvre ↔ Bastille (8,5 km — Phase 2)',
+        text: 'Déploiement post-audit (Mois 13+) d’une bande de sable stabilisé à la résine le long du Parc Rives de Seine, avec feux Pegasus Crossing dédiés.'
+      }
+    };
+
+    function selectCorridor(key) {
+      document.querySelectorAll('.cor-btn').forEach(btn => {
+        if (btn.dataset.cor === key) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('bg-[var(--background)]');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('bg-[var(--background)]');
+        }
+      });
+      const c = corridors[key];
+      document.getElementById('corridor-detail').innerHTML = `
+        <div class="font-bold equilib-emerald-text">${c.title}</div>
+        <p class="text-[var(--muted-foreground)]">${c.text}</p>
+      `;
+    }
+
+    function formatEuro(val) {
+      if (Math.abs(val) >= 1000000) {
+        return (val / 1000000).toFixed(2).replace('.', ',') + ' M€';
+      }
+      return Math.round(val / 1000).toLocaleString('fr-FR') + ' k€';
+    }
+
+    function applyPreset(type) {
+      if (type === 'pilote') {
+        document.getElementById('sim-horses').value = 45;
+        document.getElementById('sim-stations').value = 6;
+        document.getElementById('sim-rides').value = 2.3;
+        document.getElementById('sim-price').value = 22;
+        document.getElementById('sim-sub').value = 20;
+      } else {
+        document.getElementById('sim-horses').value = 300;
+        document.getElementById('sim-stations').value = 24;
+        document.getElementById('sim-rides').value = 2.5;
+        document.getElementById('sim-price').value = 23;
+        document.getElementById('sim-sub').value = 15;
+      }
+      updateBudget();
+    }
+
+    function updateBudget() {
+      const horses = parseFloat(document.getElementById('sim-horses').value);
+      const stations = parseFloat(document.getElementById('sim-stations').value);
+      const ridesPerDay = parseFloat(document.getElementById('sim-rides').value);
+      const price = parseFloat(document.getElementById('sim-price').value);
+      const subPct = parseFloat(document.getElementById('sim-sub').value) / 100;
+
+      document.getElementById('val-horses').textContent = horses + ' chevaux';
+      document.getElementById('val-stations').textContent = stations + ' stations';
+      document.getElementById('val-rides').textContent = ridesPerDay.toFixed(1) + ' trajets';
+      document.getElementById('val-price').textContent = price + ' €';
+      document.getElementById('val-sub').textContent = Math.round(subPct * 100) + ' %';
+
+      const hubsCount = Math.max(2, Math.ceil(horses / 50));
+      const capex = horses * 8000 + stations * 105000 + hubsCount * 240000 + horses * 6500;
+
+      const directJobs = Math.round(horses * 0.44 + stations * 1.0);
+      const salaryCost = directJobs * 41500;
+      const careCost = horses * 7800;
+      const opsOverhead = stations * 16000 + horses * 2200;
+      const opex = salaryCost + careCost + opsOverhead;
+
+      const annualRides = horses * 250 * ridesPerDay;
+      const ticketRev = annualRides * price;
+      const ancillaryRev = ticketRev * 0.12 + horses * 450;
+      const commercialRev = ticketRev + ancillaryRev;
+      const subsidy = opex * subPct;
+      const totalInflow = commercialRev + subsidy;
+      const net = totalInflow - opex;
+      const coverage = Math.round((commercialRev / opex) * 100);
+
+      document.getElementById('out-capex').textContent = formatEuro(capex);
+      document.getElementById('out-opex').textContent = formatEuro(opex);
+      document.getElementById('out-rev').textContent = formatEuro(commercialRev);
+      document.getElementById('out-net').textContent = (net >= 0 ? '+' : '') + formatEuro(net);
+      document.getElementById('out-net').className = 'font-editorial text-xl font-bold mt-1 ' + (net >= 0 ? 'equilib-emerald-text' : 'text-[#D97757]');
+      document.getElementById('out-jobs').textContent = directJobs + ' ETP directs (+' + Math.round(directJobs * 0.65) + ' indirects)';
+      document.getElementById('out-coverage').textContent = 'Auto-financement commercial : ' + coverage + ' %';
+
+      const maxScale = Math.max(opex, totalInflow) * 1.08;
+      document.getElementById('bar-opex').style.width = Math.min(100, (opex / maxScale) * 100) + '%';
+      document.getElementById('bar-rev').style.width = Math.min(100, (commercialRev / maxScale) * 100) + '%';
+      document.getElementById('bar-sub').style.width = Math.min(100 - Math.min(100, (commercialRev / maxScale) * 100), (subsidy / maxScale) * 100) + '%';
+      document.getElementById('bar-opex-label').textContent = formatEuro(opex) + '/an';
+      document.getElementById('bar-rev-label').textContent = formatEuro(commercialRev) + ' + ' + formatEuro(subsidy) + ' DSP = ' + formatEuro(totalInflow) + '/an';
+    }
+
+    const galleryItems = [
+      { src: 'assets/equilib_logo_1796114895332.jpg', title: 'Logo Officiel Equi\'lib', cat: 'Identité de marque' },
+      { src: 'assets/hero_paris_horse_1796114897368.jpg', title: 'Champ-de-Mars & Allées Sablées', cat: 'Vision Paris' },
+      { src: 'assets/station_equilib_1796114899370.jpg', title: 'Station-Relais Guimard Solaire', cat: 'Architecture' },
+      { src: 'assets/seine_berges_ride_1796114897229.jpg', title: 'Corridor Parc Rives de Seine', cat: 'Cohabitation' },
+      { src: 'assets/bois_boulogne_ride_1796114917613.jpg', title: '28 km au Bois de Boulogne', cat: 'Nature & Bien-être' },
+      { src: 'assets/pegasus_crossing_paris_1796114921277.jpg', title: 'Feu Équestre Pegasus Crossing', cat: 'Sécurité Routière' },
+      { src: 'assets/biometric_saddle_tech_1796114898310.jpg', title: 'Selle IoT, Fers Polyuréthane & Collecteur', cat: 'Ingénierie' },
+      { src: 'assets/circular_compost_biogas_1796114919463.jpg', title: 'Or Noir, Compost & Van Bio-GNV', cat: 'Économie Circulaire' },
+      { src: 'assets/groom_care_stables_1796114920968.jpg', title: 'Soigneurs & Suivi Vétérinaire', cat: 'Emploi & Soins' },
+      { src: 'assets/equilib_app_totem_1796114945121.jpg', title: 'App Mobile & Totem NFC', cat: 'Expérience Usager' },
+      { src: 'assets/french_breeds_trio_1796114945764.jpg', title: 'Cob Normand, Henson & Mérens', cat: 'Patrimoine Équin' },
+      { src: 'assets/paris_corridors_aerial_1796114945637.jpg', title: 'Carte des Corridors Parisiens', cat: 'Cartographie' }
+    ];
+
+    const gridEl = document.getElementById('gallery-grid');
+    gridEl.innerHTML = galleryItems.map(item => `
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] overflow-hidden img-card cursor-pointer group shadow-sm" onclick="openModal('${item.src}', '${item.cat} — ${item.title.replace(/'/g, "\\'")}')">
+        <div class="overflow-hidden">
+          <img src="${item.src}" alt="${item.title}" class="w-full h-44 object-cover img-zoom" loading="lazy" />
+        </div>
+        <div class="p-3">
+          <div class="text-[11px] font-semibold equilib-gold-text">${item.cat}</div>
+          <div class="text-xs font-bold mt-0.5 truncate">${item.title}</div>
+        </div>
+      </div>
+    `).join('');
+
+    function openModal(src, caption) {
+      document.getElementById('modal-img').src = src;
+      document.getElementById('modal-caption').textContent = caption;
+      const modal = document.getElementById('img-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeModal() {
+      const modal = document.getElementById('img-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    updateBudget();
+  </script>
+</body>
+</html>
